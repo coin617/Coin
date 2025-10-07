@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سعر الصرف لحظة بلحظة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1c36; --card:#132547; --accent:#60b6ff; --gold:#ffd57a; --silver:#cfd8e3; --fuel:#ffb07a;
+  --btn-h:50px; --radius:12px; --glass: rgba(255,255,255,0.05);
+}
+body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:white;}
+a{text-decoration:none;color:inherit;}
+.container{max-width:1000px;margin:0 auto;padding:14px;}
+header{margin-bottom:18px;text-align:center;}
+header h1{margin:0;font-size:24px;color:var(--accent);}
+header p{margin:4px 0 0;font-size:14px;color:#a0b8d6;}
+.hero{text-align:center;}
+.usd-card{
+  background: linear-gradient(135deg, #ffda7a, #ffc851);
+  border-radius:20px;
+  padding:30px 0;
+  margin:20px auto;
+  max-width:400px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+.usd-text{
+  font-size:36px;
+  font-weight:700;
+  color:#071226;
+}
+.actions{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:20px;
+}
+.btn-main{
+  width:100%;
+  padding:15px 0;
+  border-radius:15px;
+  font-size:18px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  cursor:pointer;
+  transition:0.2s;
+  border:none;
+}
+.btn-main:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+.btn-gold{background:#ffd57a;color:#071226;}
+.btn-silver{background:#cfd8e3;color:#071226;}
+.btn-curr{background:#60b6ff;color:#071226;}
+.btn-fuel{background:#ffb07a;color:#071226;}
+.card{background:var(--card);border-radius:var(--radius);padding:14px;margin:12px 0;box-shadow:0 6px 20px rgba(0,0,0,0.4);}
+.card h3{margin:0 0 8px 0;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+th,td{padding:10px;text-align:right;border-bottom:1px solid rgba(255,255,255,0.1);}
+th{color:#a0b8d6;}
+td{font-weight:600;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:1000;}
+.overlay.show{display:flex;}
+.sheet{background:var(--card);border-radius:var(--radius);padding:18px;max-width:900px;width:100%;}
+.sheet .sheet-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.sheet .sheet-header h2{margin:0;}
+.sheet .ad{background:var(--glass);padding:10px;margin:10px 0;text-align:center;border-radius:var(--radius);font-weight:700;color:var(--accent);}
+.fb-btn{display:inline-block;margin-top:12px;padding:10px 14px;background:#1877f2;color:white;border-radius:var(--radius);font-weight:700;}
+.toast{position:fixed;bottom:20px;left:20px;background:var(--card);padding:10px 14px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(0,0,0,0.7);display:none;z-index:1200;}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>سعر الصرف لحظة بلحظة</h1>
+    <p>تابع أسعار الدولار والذهب والفضة والعملات والمحروقات</p>
+  </header>
+
+  <div class="card" style="text-align:center;color:#a0b8d6;font-weight:700;">إعلان أعلى الصفحة — مساحة للإعلانات</div>
+
+  <section class="hero">
+    <div class="usd-card">
+      <div class="usd-text">1$ = 10500 ل.س</div>
+    </div>
+    <div class="actions">
+      <button class="btn-main btn-gold" data-type="gold">💰 أسعار الذهب</button>
+      <button class="btn-main btn-silver" data-type="silver">🥈 أسعار الفضة</button>
+      <button class="btn-main btn-curr" data-type="curr">💱 أسعار العملات</button>
+      <button class="btn-main btn-fuel" data-type="fuel">⛽️ أسعار المحروقات</button>
+    </div>
+  </section>
+
+  <div class="card" style="text-align:center;color:#a0b8d6;font-weight:700;">إعلان أسفل الصفحة — مساحة للإعلانات</div>
+
+  <a href="https://facebook.com" target="_blank" class="fb-btn">📘 تواصل عبر فيسبوك</a>
+</div>
+
+<!-- Overlays لكل زر -->
+<div id="overlay-gold" class="overlay">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2>أسعار الذهب</h2>
+      <button onclick="closeOverlay('gold')">✕</button>
+    </div>
+    <div class="ad">إعلان خاص بالذهب</div>
+    <table>
+      <thead><tr><th>العيار</th><th>السعر (ل.س)</th><th>السعر (USD)</th></tr></thead>
+      <tbody>
+        <tr><td>24 قيراط</td><td>32000</td><td>10</td></tr>
+        <tr><td>22 قيراط</td><td>29000</td><td>9</td></tr>
+        <tr><td>21 قيراط</td><td>27500</td><td>8.5</td></tr>
+        <tr><td>18 قيراط</td><td>24000</td><td>7.5</td></tr>
+        <tr><td>14 قيراط</td><td>19000</td><td>6</td></tr>
+        <tr><td>10 قيراط</td><td>13500</td><td>4.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="overlay-silver" class="overlay">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2>أسعار الفضة</h2>
+      <button onclick="closeOverlay('silver')">✕</button>
+    </div>
+    <div class="ad">إعلان خاص بالفضة</div>
+    <table>
+      <thead><tr><th>العيار</th><th>السعر (ل.س)</th><th>السعر (USD)</th></tr></thead>
+      <tbody>
+        <tr><td>999</td><td>400</td><td>0.12</td></tr>
+        <tr><td>958</td><td>380</td><td>0.11</td></tr>
+        <tr><td>925</td><td>370</td><td>0.11</td></tr>
+        <tr><td>900</td><td>360</td><td>0.10</td></tr>
+        <tr><td>800</td><td>320</td><td>0.09</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="overlay-curr" class="overlay">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2>أسعار العملات مقابل الليرة السورية</h2>
+      <button onclick="closeOverlay('curr')">✕</button>
+    </div>
+    <div class="ad">إعلان خاص بالعملات</div>
+    <table>
+      <thead><tr><th>العملة</th><th>السعر (ل.س)</th><th>1 وحدة = USD</th></tr></thead>
+      <tbody>
+        <tr><td>دولار أمريكي (USD)</td><td>10500</td><td>1</td></tr>
+        <tr><td>يورو (EUR)</td><td>11500</td><td>1.1</td></tr>
+        <tr><td>جنيه إسترليني (GBP)</td><td>12500</td><td>1.2</td></tr>
+        <tr><td>ليرة تركية (TRY)</td><td>500</td><td>0.048</td></tr>
+        <tr><td>ريال سعودي (SAR)</td><td>2800</td><td>0.27</td></tr>
+        <tr><td>درهم إماراتي (AED)</td><td>2850</td><td>0.27</td></tr>
+        <tr><td>ين ياباني (JPY)</td><td>90</td><td>0.0086</td></tr>
+        <tr><td>يوان صيني (CNY)</td><td>450</td><td>0.043</td></tr>
+        <tr><td>روبل روسي (RUB)</td><td>90</td><td>0.0086</td></tr>
+        <tr><td>روبية هندية (INR)</td><td>130</td><td>0.012</td></tr>
+        <tr><td>دولار أسترالي (AUD)</td><td>7000</td><td>0.66</td></tr>
+        <tr><td>دولار كندي (CAD)</td><td>7200</td><td>0.69</td></tr>
+        <tr><td>فرنك سويسري (CHF)</td><td>11000</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="overlay-fuel" class="overlay">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2>أسعار المحروقات</h2>
+      <button onclick="closeOverlay('fuel')">✕</button>
+    </div>
+    <div class="ad">إعلان خاص بالمحروقات</div>
+    <table>
+      <thead><tr><th>نوع المحروقات</th><th>السعر (ل.س)</th><th>السعر (USD)</th></tr></thead>
+      <tbody>
+        <tr><td>بنزين 95</td><td>4000</td><td>0.38</td></tr>
+        <tr><td>بنزين 90</td><td>3800</td><td>0.36</td></tr>
+        <tr><td>مازوت</td><td>3000</td><td>0.29</td></tr>
+        <tr><td>كاز</td><td>2900</td><td>0.28</td></tr>
+        <tr><td>غاز منزلي LPG</td><td>2500</td><td>0.24</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="toast" class="toast">تم التحديث</div>
+
+<script>
+const toast = document.getElementById('toast');
+document.querySelectorAll('.btn-main').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const type = btn.getAttribute('data-type');
+    document.getElementById('overlay-'+type).classList.add('show');
+    showToast('تم فتح القسم');
+  });
+});
+
+function closeOverlay(type){
+  document.getElementById('overlay-'+type).classList.remove('show');
+}
+
+function showToast(msg){
+  toast.textContent=msg;
+  toast.style.display='block';
+  setTimeout(()=>toast.style.display='none',3000);
+}
+
+function notify(msg){
+  if('Notification' in window){
+    if(Notification.permission==='granted'){ new Notification(msg); }
+    else if(Notification.permission!=='denied'){
+      Notification.requestPermission().then(p=>{
+        if(p==='granted') new Notification(msg);
+      });
+    }
+  }
+}
+
+window.addEventListener('load',()=>{ notify('تم تحديث سعر الدولار مقابل الليرة'); });
+</script>
+</body>
+</html>
